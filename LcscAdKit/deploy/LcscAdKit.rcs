@@ -1,0 +1,38 @@
+// LcscAdKit menu after Help in Home Page, schematic and PCB editors.
+PL PLLcscAdKit:ShowPanel Command='LcscAdKit:ShowPanel' Caption='LCSC CIS' Params='' Description='Open the LcscAdKit component panel' End
+
+Insertion INLcscAdKitHomePage TargetID='MNEngagementMenu' InsertType='After' RefID0='MNEngagementHelpMenu'
+    Tree MNLcscAdKitHomePage Caption='LcscAdKit'
+        Link MNLcscAdKitHomePageShowPanel PLID='PLLcscAdKit:ShowPanel' End
+    End
+End
+
+Insertion INLcscAdKitSchematic TargetID='MNSchematicMenu' InsertType='After' RefID0='MNSchematic_Help10'
+    Tree MNLcscAdKitSchematic Caption='LcscAdKit'
+        Link MNLcscAdKitSchematicShowPanel PLID='PLLcscAdKit:ShowPanel' End
+    End
+End
+
+Insertion INLcscAdKitSchLib TargetID='MNSchLibMenu' InsertType='After' RefID0='MNSchematic_SchLibMenuHelp10'
+    Tree MNLcscAdKitSchLib Caption='LcscAdKit'
+        Link MNLcscAdKitSchLibShowPanel PLID='PLLcscAdKit:ShowPanel' End
+    End
+End
+
+Insertion INLcscAdKitPCB TargetID='MNPCBMenu' InsertType='After' RefID0='MNPCB_Help10'
+    Tree MNLcscAdKitPCB Caption='LcscAdKit'
+        Link MNLcscAdKitPCBShowPanel PLID='PLLcscAdKit:ShowPanel' End
+    End
+End
+
+Insertion INLcscAdKitPCBLib TargetID='MNPCBLibMenu' InsertType='After' RefID0='MNPCBLib_Help10'
+    Tree MNLcscAdKitPCBLib Caption='LcscAdKit'
+        Link MNLcscAdKitPCBLibShowPanel PLID='PLLcscAdKit:ShowPanel' End
+    End
+End
+
+Insertion INLcscAdKitPCB3D TargetID='MNPCB3DRMenu' InsertType='After' RefID0='MNPCB3DR_Help10'
+    Tree MNLcscAdKitPCB3D Caption='LcscAdKit'
+        Link MNLcscAdKitPCB3DShowPanel PLID='PLLcscAdKit:ShowPanel' End
+    End
+End

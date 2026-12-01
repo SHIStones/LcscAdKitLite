@@ -1,0 +1,35 @@
+# Archives and installer
+*.zip
+*.exe
+*.pdf
+*.SchLib
+*.PcbLib
+*.step
+*.obj
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Temporary directories and build artifacts
+.claude/
+generated/
+build/bin/
+build/obj/
+src/*/obj/
+src/*/bin/
+*.tmp
+*.old
+dist/
+LcscAdKit/runtime/
+
+# Visual Studio caches
+.vs/
+*.suo
+*.vsidx
+DocumentLayout.json
+
+# Private local workspace overrides
+local/
+private/

@@ -1,0 +1,4 @@
+F:\iDesign AD\LcscAdKit\src\LcscAdPlugin\obj\Release\LcscAdPlugin.csproj.AssemblyReference.cache
+F:\iDesign AD\LcscAdKit\src\LcscAdPlugin\obj\Release\LcscAdPlugin.csproj.CoreCompileInputs.cache
+F:\iDesign AD\LcscAdKit\build\LcscAdPlugin.dll
+F:\iDesign AD\LcscAdKit\src\LcscAdPlugin\obj\Release\LcscAdPlugin.dll

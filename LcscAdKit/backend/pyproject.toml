@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lcsc-ad-kit"
+version = "0.1.0"
+description = "LCSC/EDA component placement kit - backend (original implementation)"
+requires-python = ">=3.10"
+dependencies = []            # 仅标准库;上游数据源可选依赖另行声明
+
+[project.scripts]
+lcsc-ad-kit = "lcsc_ad_kit.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["lcsc_ad_kit*", "lcsc_ecad_tools*"]

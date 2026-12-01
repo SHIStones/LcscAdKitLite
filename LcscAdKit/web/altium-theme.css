@@ -1,0 +1,26 @@
+/* Preserve Capture's visual structure while exposing this independent product. */
+.brand-logo { width:32px; height:32px; object-fit:contain; flex:none; }
+.brand .wordmark { font-style:italic; }
+:root { --disabled-text:#595959; --accent-hover:#006bb8; }
+/* Disabled actions stay readable and visually distinct from enabled actions. */
+button:disabled, button:disabled:hover, #settings-overlay .primary:disabled { color:var(--disabled-text); background:var(--raised); border-color:var(--line); opacity:1; }
+.primary:not(:disabled), .primary:not(:disabled):hover { color:var(--on-accent); }
+@media (max-width:420px) {
+  header, .panel-short header { height:auto; min-height:62px; flex-wrap:wrap; padding:8px 10px; gap:6px; }
+  .brand { gap:8px; }
+  .header-actions { width:100%; justify-content:flex-end; margin-left:0; gap:6px; }
+  .action-bar { padding:6px 8px; gap:4px; }
+  .action-bar>button+button { margin-left:0; }
+  .panel-small .action-bar button { padding:5px 6px; font-size:11px; }
+  .panel-small .action-bar .action-merge-switch { font-size:11px; padding:2px 4px; margin-right:2px; }
+  .panel-small .action-bar .action-switch-track { width:26px; height:15px; margin-right:4px; }
+  .panel-small .action-bar .action-switch-thumb { width:9px; height:9px; left:2px; top:2px; }
+  .panel-small .action-bar .action-merge-switch input:checked + .action-switch-track .action-switch-thumb { transform:translateX(11px); }
+  .panel-small footer { padding:5px 8px; gap:6px; }
+  footer #version { display:none; }
+  .preview-heading { padding:3px; gap:2px; font-size:11px; }
+  .preview-heading .preview-icon { width:19px; height:22px; min-width:19px; }
+}
+header .brand-caption { white-space: nowrap; }
+
+:root[data-theme="dark"] { --disabled-text:#a8b6c4; }

@@ -1,0 +1,87 @@
+/* Account controls share the light workspace palette. */
+header .header-actions #account-open,#account-open{display:inline-flex;align-items:center;justify-content:center;min-height:30px;min-width:100px;max-width:100%;padding:4px 10px;gap:6px;border:1px solid #ccc;border-color:var(--input-line,#ccc);border-radius:4px;background:#ccc;background:var(--button,#ccc);color:#000;color:var(--text,#000);font:400 13px/20px 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;white-space:nowrap;box-shadow:none;cursor:pointer}
+#account-open svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#account-open:hover{background:var(--hover,#d2d2d2);border-color:var(--accent,#1679b5)}
+#account-open:focus{outline:none}
+#account-open[data-keyboard=true]:focus{outline:2px solid var(--accent,#1679b5);outline-offset:2px}
+#account-overlay{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;z-index:1200;display:-ms-flexbox;display:flex;align-items:center;justify-content:center;-ms-flex-align:center;-ms-flex-pack:center;padding:12px;background:rgba(0,0,0,.4);overflow:auto}
+#account-overlay[hidden],#account-overlay [hidden]{display:none!important}
+#account-overlay *{box-sizing:border-box}
+#account-overlay .account-dialog{display:-ms-flexbox;display:flex;-ms-flex-direction:column;flex-direction:column;width:440px;max-width:100%;max-height:calc(100vh - 24px);overflow:hidden;margin:0;padding:0;border:1px solid #ccc;border-color:var(--line,#ccc);border-radius:5px;background:#e5e5e5;background:var(--surface,#e5e5e5);color:#000;color:var(--text,#000);font:14px/1.5 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;box-shadow:0 12px 36px #0004}
+#account-overlay .account-scroll{-ms-flex:1 1 auto;flex:1 1 auto;min-height:0;overflow:auto;padding:24px 28px 16px}
+#account-overlay .account-brand{display:-ms-flexbox;display:flex;align-items:center;-ms-flex-align:center;gap:0;margin-bottom:12px}
+#account-overlay .account-brand img{width:40px;height:40px;object-fit:contain;margin-right:12px}
+#account-overlay .account-brand-copy{-ms-flex:1;flex:1;min-width:0}
+#account-overlay .account-brand-title{font-size:18px;font-weight:600;line-height:1.3;margin:0}
+#account-overlay .account-brand-subtitle{font-size:12px;color:#666;color:var(--muted,#666);margin:4px 0 0}
+#account-overlay #account-close{align-self:flex-start;min-height:26px;width:26px;padding:0;border:0;background:transparent;color:inherit;font:24px/24px sans-serif}
+#account-overlay .account-tabs{display:-ms-flexbox;display:flex;margin:0 0 12px;background:transparent}
+#account-overlay .account-tabs button{-ms-flex:1;flex:1;padding:6px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+#account-overlay .account-tabs button[aria-selected=true]{background:#fff;background:var(--input,#fff);color:#1679b5;color:var(--accent,#1679b5)}
+#account-overlay .account-field{margin:0 0 12px;min-width:0}
+#account-overlay .account-field>label{display:block;font-size:14px;line-height:18px;font-weight:400;margin:0 0 5px}
+#account-overlay .account-input{position:relative}
+#account-overlay input{display:block;width:100%;min-width:0;height:36px;min-height:36px;padding:6px 10px;border:1px solid #ccc;border-color:var(--input-line,#ccc);border-radius:5px;background:#fff;background:var(--input,#fff);color:#000;color:var(--text,#000);font:14px/22px 'Microsoft YaHei UI','Microsoft YaHei',sans-serif}
+#account-overlay input::placeholder{color:var(--muted,#666);opacity:1}
+#account-overlay .has-eye input{padding-right:38px}
+#account-overlay .account-eye{position:absolute;top:50%;transform:translateY(-50%);right:4px;width:32px;height:32px;min-height:0;padding:7px;border:0;background:transparent;color:var(--muted,#666)}
+#account-overlay .account-eye svg{display:block}
+#account-overlay svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+#account-overlay .account-note,#account-overlay #account-message{font-size:12px;color:#666;color:var(--muted,#666);margin:8px 0;overflow-wrap:break-word;word-wrap:break-word}
+#account-overlay .account-footer{-ms-flex:0 0 auto;flex:0 0 auto;padding:16px 28px;background:var(--panel);border-top:1px solid var(--line)}
+#account-overlay .account-button{display:block;width:auto;min-height:34px;min-width:90px;padding:6px 12px;border:1px solid #ccc;border-color:var(--input-line,#ccc);border-radius:4px;background:#ccc;background:var(--button,#ccc);color:#000;color:var(--text,#000);font:14px/20px 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;box-shadow:none;cursor:pointer}
+#account-overlay .account-primary{margin-left:auto;background:var(--action);color:var(--on-accent);border-color:var(--action);font-weight:600}
+#account-overlay .account-button:hover{background:var(--hover,#d2d2d2)}
+#account-overlay .account-primary:not(:disabled):hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+#account-overlay button:focus{outline:none}
+#account-overlay[data-keyboard=true] button:focus,#account-overlay input:focus{outline:2px solid #1679b5;outline-color:var(--accent,#1679b5);outline-offset:1px}
+#account-overlay button:disabled{opacity:.6;cursor:wait}
+#account-overlay .account-submit-row{display:-ms-flexbox;display:flex;align-items:center;-ms-flex-align:center;gap:12px}
+#account-overlay .account-submit-row .account-primary{-ms-flex:none;flex:none;margin-left:12px}
+#account-overlay .account-policy{-ms-flex:1;flex:1;min-width:0;font-size:12px;color:#666;color:var(--muted,#666);margin:0}
+#account-overlay #account-management{display:-ms-flexbox;display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+#account-overlay #account-manage{min-height:30px;padding:4px 6px;border:0;background:transparent;color:var(--muted,#666);font:14px 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;cursor:pointer}
+#account-overlay .account-state{color:var(--accent,#1679b5);font-size:16px;font-weight:600;margin:12px 0 8px}
+#account-overlay #account-session-name,#account-overlay #account-takeover h2{font-size:20px;margin:0 0 12px;overflow-wrap:break-word;word-wrap:break-word}
+#account-overlay #account-takeover-actions{display:-ms-flexbox;display:flex;justify-content:flex-end;gap:12px}
+#account-overlay #account-takeover-actions button+button{margin-left:12px}
+@media(max-width:440px){#account-overlay .account-scroll{padding:16px 18px 8px}#account-overlay .account-footer{padding:8px 18px 12px}#account-overlay .account-brand-title{font-size:17px}}
+
+.account-device-select{display:block;width:100%;max-width:100%;min-height:36px;margin-top:8px;padding:8px;border:1px solid #888;border-radius:6px;color:inherit;background:transparent;font:inherit}.account-device-select:focus{outline:2px solid #7c93bb;outline-offset:2px}
+/* The themed list is attached to body and must sit above the account overlay. */
+#account-device-select-list{z-index:1201}
+
+#account-overlay input[aria-invalid="true"]{border-color:#c95959;outline:1px solid #c95959}
+
+/* Keep the opt-in control separate from full-width text inputs. */
+#account-overlay .account-remember{display:flex;align-items:center;gap:8px;min-height:32px;font-size:14px;cursor:pointer;}
+#account-overlay .account-remember input[type="checkbox"]{width:16px;height:16px;min-height:0;margin:0;flex:none;accent-color:var(--accent,#22a070);}
+
+#account-overlay .account-login-options{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#account-overlay .account-text-action{background:transparent;border:0;color:var(--accent,#1679b5);font:inherit;font-size:13px;padding:4px 0;cursor:pointer}
+#account-overlay .account-email-row{display:flex;align-items:center;gap:8px}
+#account-overlay .account-email-row input{min-width:0;flex:1}
+#account-overlay #account-resend{flex-shrink:0;min-height:40px;font-size:12px}
+#account-overlay #account-mail-heading{font-size:18px;font-weight:600;margin:12px 0 8px}
+#account-overlay #account-mail-intro{margin-bottom:20px}
+#account-overlay .account-field>input,#account-overlay .account-input input{min-height:40px}
+
+#account-overlay .account-policy{display:none}
+#account-overlay .account-submit-row .account-primary{width:100%;min-height:40px;margin:0;background:var(--accent,#176da3);color:#fff;border-color:var(--accent,#176da3)}
+html[data-theme="dark"] #account-overlay .account-submit-row .account-primary{background:#e3eaf2;color:#202a36;border-color:#e3eaf2}
+
+#account-overlay .account-scroll{padding:20px 24px 4px}
+#account-overlay .account-footer{padding:8px 24px 16px;border-top:0;background:inherit}
+#account-overlay .account-remember{position:relative;margin:0;min-height:28px;gap:8px}
+#account-overlay .account-remember input[type="checkbox"]{position:absolute;left:0;top:4px;width:36px;height:20px;min-height:0;margin:0;opacity:0}
+#account-overlay .account-switch{display:inline-block;position:relative;width:36px;height:20px;flex:none;border-radius:10px;background:#7b8792}
+#account-overlay .account-switch:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:7px;background:#fff}
+#account-overlay .account-remember input:checked+.account-switch{background:#176da3;background:var(--accent,#176da3)}
+#account-overlay .account-remember input:checked+.account-switch:after{transform:translateX(16px)}
+#account-overlay[data-keyboard=true] .account-remember input:focus+.account-switch{outline:2px solid #176da3;outline-color:var(--accent,#176da3);outline-offset:2px}
+#account-overlay .account-remember input:disabled+.account-switch{opacity:.5}
+
+#account-overlay .account-scroll{padding-bottom:8px}
+#account-overlay .account-footer{padding-top:12px}
+#account-overlay .account-submit-row{justify-content:flex-end}
+#account-overlay .account-submit-row .account-primary{width:auto;min-width:96px;min-height:36px;padding:6px 12px}

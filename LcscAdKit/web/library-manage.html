@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN" data-view="catalog" data-theme="dark"><head><meta charset="utf-8"><script>(function(){var h=location.hash?location.hash.slice(1):'';location.replace('/#manage&'+h);})();</script><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Library Manage · LcscAdKit</title><script src="/compat.js"></script><script src="/theme.js"></script><link rel="icon" type="image/svg+xml" href="/logo.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/altium-theme.css"><link rel="stylesheet" href="/downloaded-libraries.css"></head>
+<body class="library-page"><header><div class="brand" aria-label="LcscAdKit Library Manage"><span class="wordmark"><span class="wordmark-i" style="color:#38a0ef;font-style:italic">L</span>cscAdKit</span><span class="brand-caption">Library Manage</span></div></header>
+<nav class="library-tabs" aria-label="插件页面"><a data-page="/" href="/">LCSC CIS</a><a data-page="/library-manage.html" href="/library-manage.html" aria-current="page">Library Manage</a></nav>
+<main class="library-content">
+<div class="downloaded-toolbar">
+  <input id="downloaded-query" type="search" aria-label="搜索物料" placeholder="立创料号 / 厂商料号 / 名称">
+  <button id="downloaded-refresh" class="library-button" type="button"><svg class="library-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 2.5v4h-4m3.8-.2a5.5 5.5 0 1 0 .1 3.7"/></svg>刷新</button>
+  <button id="library-columns" class="library-button" type="button" aria-haspopup="dialog" aria-controls="library-columns-dialog" disabled><svg class="library-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M2 6h12M6 6v7m4-7v7"/></svg>列设置</button>
+</div>
+<div class="library-actions">
+  <div class="library-action-group" role="group" aria-label="添加库">
+    <button id="library-add-symbol" class="library-button" type="button">添加符号库</button>
+    <button id="library-add-footprint" class="library-button" type="button">添加封装库</button>
+  </div>
+  <div class="library-action-group" role="group" aria-label="物料管理">
+    <button id="library-match" class="library-button" type="button">匹配立创料号</button>
+    <button id="library-link" class="library-button" type="button" disabled>手动关联</button>
+  </div>
+  <button id="library-place" type="button" class="primary" disabled>放置</button>
+</div>
+<form id="library-link-editor" class="library-link-panel" hidden><div class="library-link-body"><div class="library-link-settings"><div class="library-link-fields"><label>符号<select id="link-symbol" aria-label="关联符号"></select></label><label>封装<select id="link-footprint" aria-label="关联封装" required></select></label><label class="library-link-model">3D 模型<span class="library-link-model-choice"><select id="link-model" aria-label="关联3D模型"></select><button id="link-browse-model" type="button">选择 STEP…</button></span></label></div><div class="library-link-transform"><label>X 偏移（mm）<input id="link-x" type="number" step="any" value="0" required></label><label>Y 偏移（mm）<input id="link-y" type="number" step="any" value="0" required></label><label>Z 偏移（mm）<input id="link-z" type="number" step="any" value="0" required></label><label>X 旋转（°）<input id="link-rx" type="number" step="any" value="0" required></label><label>Y 旋转（°）<input id="link-ry" type="number" step="any" value="0" required></label><label>Z 旋转（°）<input id="link-rz" type="number" step="any" value="0" required></label></div></div><section class="library-link-preview" aria-label="封装与3D装配预览"><div class="link-preview-toolbar"><button id="link-view-iso" type="button">立体</button><button id="link-view-top" type="button">俯视</button><button id="link-view-front" type="button">侧视</button><button id="link-view-reset" type="button">复位</button></div><canvas id="link-preview-canvas" aria-label="拖动旋转封装与3D模型，滚轮缩放"></canvas><div class="link-preview-options"><label><input id="link-show-model" type="checkbox" checked>3D</label><label><input id="link-show-footprint" type="checkbox" checked>封装</label><span class="link-axis-x">X</span><span class="link-axis-y">Y</span><span class="link-axis-z">Z</span><span>单位 mm</span></div><p id="link-preview-status" role="status" aria-live="polite">请选择封装</p></section></div><div class="library-link-actions"><button id="link-cancel" type="button">取消</button><button id="link-save" class="primary" type="submit">保存关联</button></div></form>
+<div class="downloaded-table"><table id="downloaded-materials" aria-label="已有物料"><colgroup id="downloaded-widths"></colgroup><thead><tr id="downloaded-columns"></tr></thead><tbody id="downloaded-rows"></tbody></table><p id="downloaded-empty">正在读取…</p></div>
+<div class="downloaded-footer"><span id="downloaded-count">0 项物料 · 已选 0 项</span><button id="downloaded-delete" class="library-button danger" type="button" disabled>删除所选</button><div id="downloaded-confirmation" hidden><span id="downloaded-confirm-text"></span><button id="downloaded-cancel" class="library-button" type="button">取消</button><button id="downloaded-confirm" class="library-button danger" type="button">确认删除</button></div></div>
+<p id="downloaded-message" role="status" aria-live="polite"></p></main>
+<div id="library-columns-overlay" class="overlay" hidden>
+  <form id="library-columns-dialog" class="dialog" role="dialog" aria-modal="true" aria-labelledby="library-columns-title">
+    <div class="dialog-heading"><h2 id="library-columns-title">列设置</h2></div>
+    <div id="library-column-options"></div>
+    <p id="library-column-error" role="alert" hidden></p>
+    <div class="dialog-footer">
+      <button id="library-columns-reset" class="library-button" type="button">恢复默认</button>
+      <button id="library-columns-cancel" class="library-button" type="button">取消</button>
+      <button id="library-columns-save" class="primary" type="submit">保存</button>
+    </div>
+  </form>
+</div>
+<script src="/library-nav.js"></script><script src="/model-renderer.js"></script><script src="/library-association-preview.js"></script><script src="/downloaded-libraries.js"></script><script src="/selects.js"></script></body></html>

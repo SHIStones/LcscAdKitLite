@@ -1,0 +1,121 @@
+name: CIS Build & Release
+
+on:
+  push:
+    branches: [ cis-only, main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    name: Build & Publish Latest CIS Release
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Compile Installer and Backend Launcher
+        shell: pwsh
+        run: |
+          $csc = "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          $out = "LcscAdKit\build"
+          if (!(Test-Path $out)) { New-Item -ItemType Directory -Path $out | Out-Null }
+
+          if (!(Test-Path "$out\LcscAdPlugin.dll")) {
+            throw "Missing prebuilt LcscAdPlugin.dll"
+          }
+
+          & $csc /nologo /target:winexe /platform:anycpu /out:"$out\iDesignADBackend.exe" "LcscAdKit\src\BackendLauncher\*.cs"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Host "[OK] iDesignADBackend.exe compiled successfully"
+
+          & $csc /nologo /target:winexe /platform:anycpu /win32manifest:"LcscAdKit\src\Installer\app.manifest" /r:System.dll /r:System.Core.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:"$out\Installer.exe" "LcscAdKit\src\Installer\*.cs"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Write-Host "[OK] Installer.exe compiled successfully"
+
+      - name: Verify Python Backend Syntax
+        shell: pwsh
+        run: |
+          python -m compileall -q LcscAdKit/backend/lcsc_ad_kit LcscAdKit/backend/lcsc_ecad_tools
+          Write-Host "[OK] Python backend syntax verified"
+
+      - name: Assemble Embedded Python 3.12 Runtime
+        shell: pwsh
+        run: |
+          $rt = "LcscAdKit\runtime"
+          if (Test-Path $rt) { Remove-Item $rt -Recurse -Force }
+          New-Item -ItemType Directory -Path $rt -Force | Out-Null
+
+          $embedZip = Join-Path $env:TEMP "python-3.12.10-embed-amd64.zip"
+          Invoke-WebRequest -Uri "https://www.python.org/ftp/python/3.12.10/python-3.12.10-embed-amd64.zip" -OutFile $embedZip -UseBasicParsing
+          Expand-Archive -Path $embedZip -DestinationPath $rt -Force
+
+          Set-Content -Path (Join-Path $rt "python312._pth") -Value "python312.zip`r`n.`r`n..\backend`r`nimport site" -Encoding ASCII
+
+          python -m pip install --upgrade pip
+          python -m pip install --target $rt --no-cache-dir --only-binary=:all: `
+            requests olefile numpy scipy shapely pillow pyyaml pywin32 cadquery-ocp-novtk
+
+          Get-ChildItem $rt -Directory -Filter "*.dist-info" | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+          Get-ChildItem $rt -Directory -Recurse -Filter "__pycache__" | Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
+
+          & (Join-Path $rt "python.exe") -c "import requests, olefile, numpy, scipy, shapely, PIL, yaml, OCP, OCP.STEPControl; print('RUNTIME_OK')"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Ensure 7-Zip SFX and Build Dist Packages
+        env:
+          PYTHONUTF8: '1'
+          PYTHONIOENCODING: 'utf-8'
+          SEVEN_ZIP_LEVEL: '5'
+        shell: pwsh
+        run: |
+          $sfx = "C:\Program Files\7-Zip\7z.sfx"
+          if (!(Test-Path $sfx)) {
+            $extra7z = Join-Path $env:TEMP "7z2409-extra.7z"
+            $extraDir = Join-Path $env:TEMP "7z-extra"
+            Invoke-WebRequest -Uri "https://www.7-zip.org/a/7z2409-extra.7z" -OutFile $extra7z -UseBasicParsing
+            & "C:\Program Files\7-Zip\7z.exe" x $extra7z "-o$extraDir" -y | Out-Null
+            $cand = Get-ChildItem $extraDir -Filter "7zS.sfx" -Recurse | Select-Object -First 1
+            if ($cand) {
+              $env:SEVEN_ZIP_SFX = $cand.FullName
+              Write-Host "Using SFX: $($cand.FullName)"
+            }
+          }
+          python LcscAdKit/tools/build_dist.py --skip-build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: LcscAdKit-CIS-Installers
+          path: |
+            dist/LcscAdKit-Setup.exe
+            dist/LcscAdKit-v0.1.0-Setup.zip
+
+      - name: Publish Latest Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -f latest ${{ github.sha }}
+          git push -f origin refs/tags/latest
+
+          $title = "LcscAdKit LCSC CIS 最新版"
+          $notes = "仅保留 LCSC CIS 选料、放置、预览、Library Manage 与合并入库功能（已移除 PCB Layout Tools）。每次发布自动更新此最新 Release。"
+          $exists = gh release view latest --repo ${{ github.repository }} 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release edit latest --repo ${{ github.repository }} --target ${{ github.ref_name }} --title "$title" --notes "$notes" --latest
+            gh release upload latest dist/LcscAdKit-Setup.exe dist/LcscAdKit-v0.1.0-Setup.zip --repo ${{ github.repository }} --clobber
+          } else {
+            gh release create latest dist/LcscAdKit-Setup.exe dist/LcscAdKit-v0.1.0-Setup.zip --repo ${{ github.repository }} --target ${{ github.ref_name }} --title "$title" --notes "$notes" --latest
+          }

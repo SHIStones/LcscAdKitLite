@@ -1,0 +1,54 @@
+/* iDesign AD light workspace palette. CAD host theme is tracked separately. */
+:root {
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 14px;
+  --bg: #f3f4f6; --surface: #ffffff; --panel: #f7f8fa; --raised: #eceff3;
+  --text: #24282d; --muted: #5c6570; --line: #dfe3e8; --input: #ffffff;
+  --action: #0077cc; --accent: #0077cc; --accent-hover: #0068b3; --accent-soft: #e8f3fc; --on-accent: #ffffff;
+  --hover: #edf2f7; --selected: #e4f1fd; --grid: #e5e8ec; --canvas: #f7f8fa;
+  --button: #ffffff; --input-line: #bdc5cf;
+  --symbol: #234d77; --copper: #95631e; --pad: #198c45;
+  --footprint-bg: #000000; --footprint-pad: #ff0000; --footprint-bottom: #0000ff;
+  --footprint-multi: #c0c0c0; --footprint-silk: #ffff00; --footprint-bottom-silk: #808000;
+  --footprint-outline: #ff00ff; --footprint-mask: #800080; --footprint-paste: #808080;
+  --footprint-text: #ffffff; --footprint-hole: #303030; --footprint-grid: #191919;
+  --warning-bg: #f0e9d9; --warning: #775215; --success-bg: #dce8e1; --success: #22674e;
+  --error: #b33435; --overlay: #15253555; --shadow: #172b4d20;
+  --scroll-track: #f3f4f6; --scroll-thumb: #b4bdc7; --scroll-hover: #929eab;
+  color: var(--text); background: var(--bg); color-scheme: light;
+}
+/* Match iDesign Capture's Allegro preview palette in either application theme. */
+.footprint-settings-preview[data-footprint-preview-mode="ad"] {
+  --footprint-bg:#000000; --footprint-pad:#ff0000; --footprint-bottom:#0000ff;
+  --footprint-multi:#c0c0c0; --footprint-silk:#ffff00; --footprint-bottom-silk:#808000;
+  --footprint-outline:#ff00ff; --footprint-mask:#800080; --footprint-paste:#808080;
+  --footprint-text:#ffffff; --footprint-hole:#303030; --footprint-grid:#191919;
+}
+:root[data-footprint-preview-mode="allegro"], .footprint-settings-preview[data-footprint-preview-mode="allegro"] {
+  --footprint-bg:#000000; --footprint-pad:#137f13; --footprint-bottom:#137f13;
+  --footprint-multi:#137f13; --footprint-silk:#4d6c2d; --footprint-bottom-silk:#4d6c2d;
+  --footprint-outline:#6ee8bf; --footprint-mask:#6ee8bf; --footprint-paste:#6ee8bf;
+  --footprint-text:#00ffff; --footprint-hole:#000000;
+}
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) var(--scroll-track); }
+/* Capture's older CEF ignores the standard scrollbar properties. */
+::-webkit-scrollbar { width: 10px; height: 10px; background: var(--scroll-track); }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--scroll-track); }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border: 2px solid var(--scroll-track); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); }
+::-webkit-scrollbar-button { display: none; }
+/* IE11 uses the legacy color properties. */
+* { scrollbar-face-color: var(--scroll-thumb); scrollbar-track-color: var(--scroll-track); scrollbar-arrow-color: var(--muted); scrollbar-shadow-color: var(--scroll-track); scrollbar-highlight-color: var(--scroll-track); scrollbar-3dlight-color: var(--scroll-track); scrollbar-darkshadow-color: var(--scroll-track); }
+
+:root[data-theme="dark"] {
+  --bg: #252525; --surface: #252525; --panel: #353535; --raised: #4a4a4a;
+  --text: #ffffff; --muted: #a9a9a9; --line: #4a494a; --input: #1f1f1f;
+  --action: #0077cc; --accent: #38a0ef; --accent-hover: #168ad6; --accent-soft: #303b44; --on-accent: #ffffff;
+  --hover: #525252; --selected: #3a435e; --grid: #303030; --canvas: #1f1f1f;
+  --button: #575757; --input-line: #353535;
+  --symbol: #e0e0e0; --copper: #c7a879; --pad: #43ce78;
+  --warning-bg: #3b352a; --warning: #ddc699; --success-bg: #2a3830; --success: #a2d1b4;
+  --error: #ef9696; --overlay: #00000099; --shadow: #00000070;
+  --scroll-track: #292929; --scroll-thumb: #555555; --scroll-hover: #707070;
+  color-scheme: dark;
+}
